@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Game Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- MENU -->
+    <div id="menu">
+      <header>
+        <br>
+        <h1>🎮 GAME BOOK 🎮</h1>
+        <br>
+        <p class="subtitle">Choose Your Adventure!</p>
+      </header>
+
+      <div class="games-grid">
+        <div class="game-card" onclick="startGame('snake')">
+          <span class="game-icon">🐍</span>
+          <h3 class="game-title">Snake</h3>
+          <p class="game-desc">Eat apples and grow longer!</p>
+        </div>
+
+        <div class="game-card" onclick="startGame('pacman')">
+          <span class="game-icon">👻</span>
+          <h3 class="game-title">Pac-Man</h3>
+          <p class="game-desc">Collect dots and avoid ghosts!</p>
+        </div>
+
+        <div class="game-card" onclick="startGame('pong')">
+          <span class="game-icon">🏓</span>
+          <h3 class="game-title">Table Tennis</h3>
+          <p class="game-desc">Classic paddle game!</p>
+        </div>
+
+        <div class="game-card" onclick="startGame('space')">
+          <span class="game-icon">🚀</span>
+          <h3 class="game-title">Space Shooter</h3>
+          <p class="game-desc">Defend against aliens!</p>
+        </div>
+
+        <div class="game-card" onclick="startGame('tictactoe')">
+          <span class="game-icon">⭕</span>
+          <h3 class="game-title">Tic Tac Toe</h3>
+          <p class="game-desc">Beat the computer!</p>
+        </div>
+
+        <div class="game-card" onclick="startGame('blocks')">
+          <span class="game-icon">🧱</span>
+          <h3 class="game-title">Block Breaker</h3>
+          <p class="game-desc">Break all the bricks!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNAKE GAME -->
+    <div id="snake-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score">Score: <span id="snake-score">0</span></div>
+      </div>
+      <canvas id="snakeCanvas" width="400" height="400"></canvas>
+      <div class="controls">
+        <p>🎮 Use Arrow Keys to Move</p>
+      </div>
+    </div>
+
+    <!-- PACMAN GAME -->
+    <div id="pacman-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score">Score: <span id="pacman-score">0</span></div>
+      </div>
+      <canvas id="pacmanCanvas" width="400" height="400"></canvas>
+      <div class="controls">
+        <p>🎮 Use Arrow Keys to Move</p>
+      </div>
+    </div>
+
+    <!-- PONG GAME -->
+    <div id="pong-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score">You: <span id="pong-score-player">0</span> | CPU: <span id="pong-score-cpu">0</span></div>
+      </div>
+      <canvas id="pongCanvas" width="600" height="400"></canvas>
+      <div class="controls">
+        <p>🎮 Use W/S Keys or Arrow Up/Down</p>
+      </div>
+    </div>
+
+    <!-- SPACE SHOOTER -->
+    <div id="space-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score">Score: <span id="space-score">0</span></div>
+      </div>
+      <canvas id="spaceCanvas" width="400" height="500"></canvas>
+      <div class="controls">
+        <p>🎮 Arrow Keys to Move | Space to Shoot</p>
+      </div>
+    </div>
+
+    <!-- TIC TAC TOE -->
+    <div id="tictactoe-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score" id="tictactoe-status">Your Turn!</div>
+      </div>
+      <canvas id="tictactoeCanvas" width="400" height="400"></canvas>
+      <div class="controls">
+        <p>🎮 Click to Place X</p>
+        <button class="back-btn" onclick="resetTicTacToe()" style="margin-top: 10px;">New Game</button>
+      </div>
+    </div>
+
+    <!-- BLOCKS GAME -->
+    <div id="blocks-game" class="game-screen">
+      <div class="game-header">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="score">Score: <span id="blocks-score">0</span> | Lives: <span id="blocks-lives">3</span></div>
+      </div>
+      <canvas id="blocksCanvas" width="600" height="500"></canvas>
+      <div class="controls">
+        <p>🎮 Move Mouse or Arrow Keys to Control Paddle</p>
+        <p>Click to Start!</p>
+      </div>
+    </div>
+  </div>
+  <div class="more">More games coming soon!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
